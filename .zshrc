@@ -10,6 +10,7 @@ alias tx="tmux"
 alias py="python"
 alias rmf="rm -rf"
 alias c="clear"
+alias caffeinate='systemd-inhibit --what=idle:sleep --why="Caffeinate" sleep infinity'
 
 # env
 set -a
@@ -21,9 +22,17 @@ export GIT_EDITOR='nvim'
 export GIT_PAGER='bat'
 export BROWSER='firefox'
 # export CMAKE_GENERATOR='Ninja'
-export PATH=$PATH:$HOME/bin
-export PATH=$PATH:$HOME/.cargo/bin
 export DIRENV_LOG_FORMAT=
+
+typeset -U path PATH
+path=(
+  "$HOME/scripts"
+  "$HOME/.cargo/bin"
+  "$HOME/go/bin"
+  "$HOME/.local/bin"
+  $path
+)
+export PATH
 
 # zsh history stuffs
 HISTFILE=~/.zsh_history # location of the history file
@@ -77,6 +86,3 @@ _evalcache direnv hook zsh
 
 # zinit ice depth=1; zinit light romkatv/powerlevel10k
 ### End of Zinit's installer chunk
-
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/scripts:$PATH"

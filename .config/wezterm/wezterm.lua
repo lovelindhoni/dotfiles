@@ -53,7 +53,7 @@ local function split_nav(resize_or_move, key)
 end
 
 config.font_size = 17
-config.window_decorations = "RESIZE"
+config.window_decorations = "NONE"
 config.window_frame = {
 	font_size = 13.0,
 }
